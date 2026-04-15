@@ -1,0 +1,134 @@
+let db = [
+    { name: "Alice", email: "alice@mail.com" },
+    { name: "Bob", email: "bobmail.com" },
+    null,
+    { name: "Charlie", email: "charlie@mail.com" }
+];
+
+function cleardb(array) {
+   
+    let snapshot = JSON.parse(JSON.stringify(array));
+
+    try {
+        for (let i = 0; i < array.length; i++) {
+        
+            if (array[i] === null || array[i] === undefined) {
+                throw new Error("Обнаружен null или undefined");
+            }
+
+            let Flag = true; 
+
+            for (let z = 0; z < array[i].email.length; z++) {
+                if (array[i].email[z] === "@") {
+                    Flag = true;
+                    break;
+                }
+                else {
+                    Flag = false; 
+                }
+            }
+
+
+            if (Flag == false) {
+                array.splice(i, 1);
+                i--;
+            }
+        }
+
+     
+        array.sort((a, b) => a.name.localeCompare(b.name));
+
+        return array;
+
+    } catch (error) {
+       
+        return snapshot;
+    }
+}
+
+console.log(cleardb(db));
+
+// N 2
+
+function logString(...args) {
+    console.log(args.join(" "));
+}
+
+
+logString("Привет,", "как", "дела?"); 
+logString("JS", "это", "просто", "массив", "строк");
+
+// n 3
+function checkObj(obj) {
+    return 'particle' in obj;
+}
+
+
+console.log(checkObj({ particle: "protons" })); 
+console.log(checkObj({ id: 1, name: "test" }));
+console.log(checkObj({ particle: undefined }));
+
+//n 4
+let users = [
+    {id: 1, name: 'Alex', lastname: 'Wilyam', age: 20},
+    {id: 2, name: 'Steven', lastname: 'King', age: 34}
+];
+
+function addUser(name, lastname, age) {
+   
+    const lastId = users.length > 0 ? users[users.length - 1].id : 0;
+    
+    const newUser = {
+        id: lastId + 1,
+        name: name,
+        lastname: lastname,
+        age: age
+    };
+    
+    users.push(newUser);
+    console.log(`Добавлен: ${name} (ID: ${newUser.id})`);
+}
+
+
+function updateUser(id, name, lastname, age) {
+
+    const user = users.find(u => u.id === id);
+    
+    if (user) {
+        user.name = name;
+        user.lastname = lastname;
+        user.age = age;
+        console.log(`Пользователь с ID ${id} обновлен`);
+    } else {
+        console.log(`Ошибка: Пользователь с ID ${id} не найден`);
+    }
+}
+
+
+function deleteUser(id) {
+
+    const index = users.findIndex(u => u.id === id);
+    
+    if (index !== -1) {
+        users.splice(index, 1);
+        console.log(`Пользователь с ID ${id} удален`);
+    } else {
+        console.log(`Ошибка: Не удалось найти пользователя с ID ${id} для удаления`);
+    }
+}
+
+
+
+console.log("Исходный список:", users);
+
+
+addUser('Dmitry', 'IT-Huber', 19);
+
+
+updateUser(1, 'Alexander', 'Great', 21);
+
+
+deleteUser(2);
+
+console.log("Итоговый список:", users);
+
